@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  
   <!-- UPDATE THIS LINE SO WHATSAPP SHOWS YOUR QUESTION IN THE LINK PREVIEW -->
-  <meta property="og:title" content="Which book is the Book of Revelation in the Holy Bible? பரிசுத்த வேதாகமத்தில் வெளிப்படுத்தின விசேஷம் எத்தனையாவது புத்தகம்?" />
+  <meta property="og:title" content="How many books are there in the Holy Bible? பரிசுத்த வேதாகமத்தில் எத்தனை புத்தகங்கள் உள்ளன?" />
   <meta property="og:description" content="Tap to pick your answer and see the result immediately!" />
  
-  <title>Revelation Quiz</title>
+  <title>General Quiz</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -53,7 +53,6 @@
   </div>
 
   <script>
-    <script>
     // --- EDIT ONLY THIS SECTION FOR EACH NEW QUESTION ---
 
    // --- DAILY QUIZ SETTINGS ---
@@ -70,10 +69,10 @@
     const quiz = {
       quizId: params.get("day") || defaultQuizId,
 
-      question: "Which book is the Book of Revelation in the Holy Bible? பரிசுத்த வேதாகமத்தில் வெளிப்படுத்தின விசேஷம் எத்தனையாவது புத்தகம்?",
+      question: "How many books are there in the Holy Bible? பரிசுத்த வேதாகமத்தில் எத்தனை புத்தகங்கள் உள்ளன?",
       options: ["66", "39", "27", "100"],
       correctIndex: 0, // 0 = 1st option, 1 = 2nd option, 2 = 3rd, 3 = 4th
-      explanation: "Revelation is the last 66th book of our Bible.<br>வெளிப்படுத்தின விசேஷம் என்பது நமது வேதாகமத்தின் 66-வது மற்றும் கடைசிப் புத்தகமாகும்."};
+      explanation: "Holy Bible consists of 66 books.<br>பரிசுத்த வேதாகம் 66 நூல்களைக் கொண்டுள்ளது."};
     // ---------------------------------------------------
 
     const namespace = "wa-status-quiz-tracker"; // Change this to any unique word for yourself
@@ -105,21 +104,21 @@
 
       // Update and fetch live counts
       try {
-        const rightKey = `${quiz.quizId}-right`;
-        const wrongKey = `${quiz.quizId}-wrong`;
+        const rightKey = ${quiz.quizId}-right;
+        const wrongKey = ${quiz.quizId}-wrong;
         const hitKey = isRight ? rightKey : wrongKey;
         const otherKey = isRight ? wrongKey : rightKey;
 
         const [hitRes, otherRes] = await Promise.all([
-          fetch(`https://counterapi.dev{namespace}/${hitKey}/up`).then(r => r.json()),
-          fetch(`https://counterapi.dev{namespace}/${otherKey}`).then(r => r.json()).catch(() => ({ count: 0 }))
+          fetch(https://counterapi.dev{namespace}/${hitKey}/up).then(r => r.json()),
+          fetch(https://counterapi.dev{namespace}/${otherKey}).then(r => r.json()).catch(() => ({ count: 0 }))
         ]);
 
         const rightCount = isRight ? (hitRes.count || 0) : (otherRes.count || 0);
         const wrongCount = isRight ? (otherRes.count || 0) : (hitRes.count || 0);
         const total = rightCount + wrongCount;
 
-        statsDiv.innerHTML = `📊 <strong>${total}</strong> played &nbsp;•&nbsp; ✅ <strong>${rightCount}</strong> right &nbsp;•&nbsp; ❌ <strong>${wrongCount}</strong> wrong`;
+        statsDiv.innerHTML = 📊 <strong>${total}</strong> played &nbsp;•&nbsp; ✅ <strong>${rightCount}</strong> right &nbsp;•&nbsp; ❌ <strong>${wrongCount}</strong> wrong;
       } catch (e) {
         statsDiv.style.display = "none";
       }
