@@ -110,6 +110,51 @@
         statsDiv.style.display = "none";
       }
     }
+
+    // ==================================
+    // NEW PLAIN JAVASCRIPT VISITOR COUNTER
+    // ==================================
+
+    function updateVisitorCounter() {
+
+      const overallKey = "wa-status-quiz-tracker-visits-total";
+
+      const dailyKey = "wa-status-quiz-tracker-visits-" + quiz.quizId;
+
+      try {
+        // Read and increase overall visits
+        let overallCount = Number(localStorage.getItem(overallKey)) || 0;
+        overallCount++;
+
+        localStorage.setItem(overallKey, overallCount);
+
+        // Read and increase this daily quiz's visits
+        let dailyCount = Number(localStorage.getItem(dailyKey)) || 0;
+        dailyCount++;
+
+        localStorage.setItem(dailyKey, dailyCount);
+
+        // Display both numbers
+        document.getElementById("totalCount").textContent =
+          overallCount.toLocaleString();
+
+        document.getElementById("dailyCount").textContent =
+          dailyCount.toLocaleString();
+
+      } catch (error) {
+        document.getElementById("totalCount").textContent = "Unavailable";
+        document.getElementById("dailyCount").textContent = "Unavailable";
+      }
+    }
+
+    // Run visitor counter when the page opens
+    updateVisitorCounter();
+
+    // ==================================
+    // END VISITOR COUNTER
+    // ==================================
+
   </script>
+
 </body>
 </html>
