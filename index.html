@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
+ 
   <!-- UPDATE THIS LINE SO WHATSAPP SHOWS YOUR QUESTION IN THE LINK PREVIEW -->
   <meta property="og:title" content="Which book is the Book of Revelation in the Holy Bible? பரிசுத்த வேதாகமத்தில் வெளிப்படுத்தின விசேஷம் எத்தனையாவது புத்தகம்?" />
   <meta property="og:description" content="Tap to pick your answer and see the result immediately!" />
-  
+ 
   <title>Revelation Quiz</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
@@ -46,21 +46,28 @@
   <div class="card">
     <h2 id="q-text"></h2>
     <div id="options-box"></div>
-    <div id="result"></div>
+    <div id="result">
+      <div id="res-msg"></div>
+      <div id="stats">Loading live stats...</div>
+    </div>
   </div>
 
   <script>
     // --- EDIT ONLY THIS SECTION FOR EACH NEW QUESTION ---
     const quiz = {
+      quizId: "Jan1", // Change to "Jan2", "Jan3", etc. for each new date!
       question: "Which book is the Book of Revelation in the Holy Bible? பரிசுத்த வேதாகமத்தில் வெளிப்படுத்தின விசேஷம் எத்தனையாவது புத்தகம்?",
       options: ["66", "39", "27", "100"],
       correctIndex: 0, // 0 = 1st option, 1 = 2nd option, 2 = 3rd, 3 = 4th
       explanation: "Revelation is the last 66th book of our Bible.<br>வெளிப்படுத்தின விசேஷம் என்பது நமது வேதாகமத்தின் 66-வது மற்றும் கடைசிப் புத்தகமாகும்."};
     // ---------------------------------------------------
 
+    const namespace = "wa-status-quiz-tracker"; // Change this to any unique word for yourself
     document.getElementById("q-text").textContent = quiz.question;
     const box = document.getElementById("options-box");
     const resultDiv = document.getElementById("result");
+    const resMsg = document.getElementById("res-msg");
+    const statsDiv = document.getElementById("stats");
 
     quiz.options.forEach((opt, index) => {
       const btn = document.createElement("button");
@@ -70,20 +77,38 @@
       box.appendChild(btn);
     });
 
-    function checkAnswer(selectedIndex, clickedBtn) {
+    async function checkAnswer(selectedIndex, clickedBtn) {
       const buttons = box.querySelectorAll("button");
       buttons.forEach(b => b.disabled = true);
 
       const isRight = selectedIndex === quiz.correctIndex;
       buttons[quiz.correctIndex].classList.add("correct");
-
-      if (!isRight) {
-        clickedBtn.classList.add("wrong");
-      }
+      if (!isRight) clickedBtn.classList.add("wrong");
 
       resultDiv.style.display = "block";
       resultDiv.className = isRight ? "res-pass" : "res-fail";
-      resultDiv.innerHTML = (isRight ? "✅ <strong>Correct!</strong> " : "❌ <strong>Not quite!</strong> ") + quiz.explanation;
+      resMsg.innerHTML = (isRight ? "✅ <strong>Correct!</strong> " : "❌ <strong>Not quite!</strong> ") + quiz.explanation;
+
+      // Update and fetch live counts
+      try {
+        const rightKey = `${quiz.quizId}-right`;
+        const wrongKey = `${quiz.quizId}-wrong`;
+        const hitKey = isRight ? rightKey : wrongKey;
+        const otherKey = isRight ? wrongKey : rightKey;
+
+        const [hitRes, otherRes] = await Promise.all([
+          fetch(`https://counterapi.dev{namespace}/${hitKey}/up`).then(r => r.json()),
+          fetch(`https://counterapi.dev{namespace}/${otherKey}`).then(r => r.json()).catch(() => ({ count: 0 }))
+        ]);
+
+        const rightCount = isRight ? (hitRes.count || 0) : (otherRes.count || 0);
+        const wrongCount = isRight ? (otherRes.count || 0) : (hitRes.count || 0);
+        const total = rightCount + wrongCount;
+
+        statsDiv.innerHTML = `📊 <strong>${total}</strong> played &nbsp;•&nbsp; ✅ <strong>${rightCount}</strong> right &nbsp;•&nbsp; ❌ <strong>${wrongCount}</strong> wrong`;
+      } catch (e) {
+        statsDiv.style.display = "none";
+      }
     }
   </script>
 </body>
