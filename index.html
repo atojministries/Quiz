@@ -8,7 +8,7 @@
   <meta property="og:title" content="How many books are there in the Holy Bible? பரிசுத்த வேதாகமத்தில் எத்தனை புத்தகங்கள் உள்ளன?" />
   <meta property="og:description" content="Tap to pick your answer and see the result immediately!" />
  
-  <title>General Quiz</title>
+  <title>Revelation Quiz</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -104,21 +104,21 @@
 
       // Update and fetch live counts
       try {
-        const rightKey = `${quiz.quizId}-right`;
-        const wrongKey = `${quiz.quizId}-wrong`;
+        const rightKey = ${quiz.quizId}-right;
+        const wrongKey = ${quiz.quizId}-wrong;
         const hitKey = isRight ? rightKey : wrongKey;
         const otherKey = isRight ? wrongKey : rightKey;
 
         const [hitRes, otherRes] = await Promise.all([
-          fetch(`https://counterapi.dev{namespace}/${hitKey}/up`).then(r => r.json()),
-          fetch(`https://counterapi.dev{namespace}/${otherKey}`).then(r => r.json()).catch(() => ({ count: 0 }))
+          fetch(https://counterapi.dev{namespace}/${hitKey}/up).then(r => r.json()),
+          fetch(https://counterapi.dev{namespace}/${otherKey}).then(r => r.json()).catch(() => ({ count: 0 }))
         ]);
 
         const rightCount = isRight ? (hitRes.count || 0) : (otherRes.count || 0);
         const wrongCount = isRight ? (otherRes.count || 0) : (hitRes.count || 0);
         const total = rightCount + wrongCount;
 
-        statsDiv.innerHTML = `📊 <strong>${total}</strong> played &nbsp;•&nbsp; ✅ <strong>${rightCount}</strong> right &nbsp;•&nbsp; ❌ <strong>${wrongCount}</strong> wrong`;
+        statsDiv.innerHTML = 📊 <strong>${total}</strong> played &nbsp;•&nbsp; ✅ <strong>${rightCount}</strong> right &nbsp;•&nbsp; ❌ <strong>${wrongCount}</strong> wrong;
       } catch (e) {
         statsDiv.style.display = "none";
       }
