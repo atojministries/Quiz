@@ -131,47 +131,68 @@
     }
 
     // ==================================
-    // NEW PLAIN JAVASCRIPT VISITOR COUNTER
-    // ==================================
+// SHARED SERVER-SIDE VISITOR COUNTER
+// ==================================
 
-    function updateVisitorCounter() {
+async function updateVisitorCounter() {
 
-      const overallKey = "wa-status-quiz-tracker-visits-total";
+  // Your website's unique counter namespace
+  const namespace = "atomministries.github.io";
 
-      const dailyKey = "wa-status-quiz-tracker-visits-" + quiz.quizId;
+  // Overall website visitor counter
+  const overallKey = "overall-visits";
 
-      try {
-        // Read and increase overall visits
-        let overallCount = Number(localStorage.getItem(overallKey)) || 0;
-        overallCount++;
+  // Separate counter for each daily quiz
+  const dailyKey = "quiz-visits-" + quiz.quizId;
 
-        localStorage.setItem(overallKey, overallCount);
+  try {
 
-        // Read and increase this daily quiz's visits
-        let dailyCount = Number(localStorage.getItem(dailyKey)) || 0;
-        dailyCount++;
+    // Increase both counters on the server
+    const [overallResponse, dailyResponse] = await Promise.all([
 
-        localStorage.setItem(dailyKey, dailyCount);
+      fetch(
+        `https://abacus.jasoncameron.dev/hit/${encodeURIComponent(namespace)}/${encodeURIComponent(overallKey)}`
+      ),
 
-        // Display both numbers
-        document.getElementById("totalCount").textContent =
-          overallCount.toLocaleString();
+      fetch(
+        `https://abacus.jasoncameron.dev/hit/${encodeURIComponent(namespace)}/${encodeURIComponent(dailyKey)}`
+      )
 
-        document.getElementById("dailyCount").textContent =
-          dailyCount.toLocaleString();
+    ]);
 
-      } catch (error) {
-        document.getElementById("totalCount").textContent = "Unavailable";
-        document.getElementById("dailyCount").textContent = "Unavailable";
-      }
+    if (!overallResponse.ok || !dailyResponse.ok) {
+      throw new Error("Counter service unavailable");
     }
 
-    // Run visitor counter when the page opens
-    updateVisitorCounter();
+    // Read the updated counts
+    const [overallData, dailyData] = await Promise.all([
+      overallResponse.json(),
+      dailyResponse.json()
+    ]);
 
-    // ==================================
-    // END VISITOR COUNTER
-    // ==================================
+    // Display the numbers
+    document.getElementById("totalCount").textContent =
+      overallData.value.toLocaleString();
+
+    document.getElementById("dailyCount").textContent =
+      dailyData.value.toLocaleString();
+
+  } catch (error) {
+
+    document.getElementById("totalCount").textContent = "Unavailable";
+    document.getElementById("dailyCount").textContent = "Unavailable";
+
+    console.error("Visitor counter error:", error);
+
+  }
+}
+
+// Run when the quiz page opens
+updateVisitorCounter();
+
+// ==================================
+// END VISITOR COUNTER
+// ==================================
 
   </script>
 
