@@ -53,9 +53,23 @@
   </div>
 
   <script>
+    <script>
     // --- EDIT ONLY THIS SECTION FOR EACH NEW QUESTION ---
+
+   // --- DAILY QUIZ SETTINGS ---
+
+    // Read the quiz ID from the website URL.
+    const params = new URLSearchParams(window.location.search);
+
+    // Automatically generate today's ID if no ID is supplied.
+    const today = new Date();
+    const defaultQuizId =
+        today.toLocaleString("en-US", { month: "short" }) +
+        today.getDate();
+
     const quiz = {
-      quizId: "Jan1", // Change to "Jan2", "Jan3", etc. for each new date!
+      quizId: params.get("day") || defaultQuizId,
+
       question: "Which book is the Book of Revelation in the Holy Bible? பரிசுத்த வேதாகமத்தில் வெளிப்படுத்தின விசேஷம் எத்தனையாவது புத்தகம்?",
       options: ["66", "39", "27", "100"],
       correctIndex: 0, // 0 = 1st option, 1 = 2nd option, 2 = 3rd, 3 = 4th
@@ -110,6 +124,51 @@
         statsDiv.style.display = "none";
       }
     }
+
+    // ==================================
+    // NEW PLAIN JAVASCRIPT VISITOR COUNTER
+    // ==================================
+
+    function updateVisitorCounter() {
+
+      const overallKey = "wa-status-quiz-tracker-visits-total";
+
+      const dailyKey = "wa-status-quiz-tracker-visits-" + quiz.quizId;
+
+      try {
+        // Read and increase overall visits
+        let overallCount = Number(localStorage.getItem(overallKey)) || 0;
+        overallCount++;
+
+        localStorage.setItem(overallKey, overallCount);
+
+        // Read and increase this daily quiz's visits
+        let dailyCount = Number(localStorage.getItem(dailyKey)) || 0;
+        dailyCount++;
+
+        localStorage.setItem(dailyKey, dailyCount);
+
+        // Display both numbers
+        document.getElementById("totalCount").textContent =
+          overallCount.toLocaleString();
+
+        document.getElementById("dailyCount").textContent =
+          dailyCount.toLocaleString();
+
+      } catch (error) {
+        document.getElementById("totalCount").textContent = "Unavailable";
+        document.getElementById("dailyCount").textContent = "Unavailable";
+      }
+    }
+
+    // Run visitor counter when the page opens
+    updateVisitorCounter();
+
+    // ==================================
+    // END VISITOR COUNTER
+    // ==================================
+
   </script>
+
 </body>
 </html>
