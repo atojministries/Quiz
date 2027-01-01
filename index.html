@@ -21,6 +21,13 @@
       padding: 24px; border-radius: 16px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.08);
     }
+        .quiz-logo {
+      display: block;
+      max-width: 50px;   /* Adjust size as needed */
+      height: auto;
+      margin: 0 auto 12px;
+      border-radius: 0%; /* Optional: makes a square logo circular */
+    }
     h1 {
       margin: 0 0 14px;
       padding-bottom: 12px;
@@ -52,6 +59,7 @@
 <body>
 
   <div class="card">
+    <img src="logo.png" alt="Quiz Logo" class="quiz-logo" />
     <h1>📖 Revelation Quiz</h1>
     <h2 id="q-text"></h2>
     <div id="options-box"></div>
