@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  
   <!-- UPDATE THIS LINE SO WHATSAPP SHOWS YOUR QUESTION IN THE LINK PREVIEW -->
-  <meta property="og:image" content="https://github.io" />
-  <meta property="og:title" content="Which book is the Book of Revelation in the Holy Bible? பரிசுத்த வேதாகமத்தில் வெளிப்படுத்தின விசேஷம் எத்தனையாவது புத்தகம்?" />
+<meta property="og:image" content="https://github.io" />
+  <meta property="og:title" content="To whom was this book of revelation revealed? இந்த வெளிப்படுத்தல் புத்தகம் யாருக்கு வெளிப்படுத்தப்பட்டது?" />
   <meta property="og:description" content="Tap to pick your answer and see the result immediately!" />
  
   <title>Revelation Quiz</title>
@@ -18,11 +18,20 @@
       background: #f0f2f5;
     }
     .card {
-      background: #ffffff; width: 100%; max-width: 420px;
-      padding: 24px; border-radius: 16px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-    }
-        .quiz-logo {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+@media (min-width: 1024px) {
+  .card {
+    max-width: 800px;
+    padding: 32px;
+  }
+}
+    .quiz-logo {
       display: block;
       max-width: 50px;   /* Adjust size as needed */
       height: auto;
@@ -60,8 +69,8 @@
 <body>
 
   <div class="card">
-    <img src="RQ Logo.png" alt="Quiz Logo" class="quiz-logo" />
-    <h1>📖 Revelation Quiz</h1>
+<img src="RQ Logo.png" alt="Quiz Logo" class="quiz-logo" />
+    <h1>📖 Daily Bible Quiz</h1>
     <h2 id="q-text"></h2>
     <div id="options-box"></div>
     <div id="result">
@@ -92,11 +101,12 @@
   <script>
     // --- EDIT ONLY THIS SECTION FOR EACH NEW QUESTION ---
     const quiz = {
-      quizId: "Jan1", // Change to "Jan2", "Jan3", etc. for each new date!
-      question: '<span style="display:block; color:#1a365d; margin-bottom:8px;">Which book is the Book of Revelation in the Holy Bible?</span><span style="display:block; color:#b91c1c; font-size:1.15rem;">பரிசுத்த வேதாகமத்தில் வெளிப்படுத்தின விசேஷம் எத்தனையாவது புத்தகம்?</span>',
-      options: ["66", "39", "27", "99"],
-      correctIndex: 0, // 0 = 1st option, 1 = 2nd option, 2 = 3rd, 3 = 4th
-      explanation: "Revelation is the last 66th book of our Bible.<br>வெளிப்படுத்தின விசேஷம் என்பது பரிசுத்த வேதாகமத்தின் 66-வது மற்றும் கடைசிப் புத்தகமாகும்."};
+  quizId: "Revelation quiz",
+      quizId: "Jan2", // Change to "Jan2", "Jan3", etc. for each new date!
+      question: '<span style="display:block; color:#1a365d; margin-bottom:8px;">To whom was this book of revelation revealed?</span><span style="display:block; color:#b91c1c; font-size:1.15rem;">இந்த வெளிப்படுத்தல் புத்தகம் யாருக்கு வெளிப்படுத்தப்பட்டது?</span>',
+      options: ["John the son of Zebedee I செபதேயுவின் குமாரன் யோவான்", "John the Apostle I அப்போஸ்தலனாகிய யோவான்", "John the Baptist I யோவான்ஸ்நானன்", "John, whose surname was Mark | மாற்கு என்னும் பேர்கொண்ட யோவான்"],
+      correctIndex: [0,1], // 0 = 1st option, 1 = 2nd option, 2 = 3rd, 3 = 4th
+      explanation: "John the Apostle and John the son of Zebedee are the same. James was his brother. This John was the author of the gospel, three letters and the book of Revelation.<br>அப்போஸ்தலனாகிய யோவானும், செபெதேயுவின் மகனாகிய யோவானும் ஒருவரே. யாக்கோபு இவருடைய சகோதரர் ஆவார். இந்த யோவானே நற்செய்தி நூல், மூன்று நிருபங்கள் மற்றும் வெளிப்படுத்தின விசேஷம் ஆகிய நூல்களை எழுதியவர்."};
     // ---------------------------------------------------
 
     const namespace = "wa-status-quiz-tracker"; // Change this to any unique word for yourself
@@ -118,9 +128,18 @@
       const buttons = box.querySelectorAll("button");
       buttons.forEach(b => b.disabled = true);
 
-      const isRight = selectedIndex === quiz.correctIndex;
-      buttons[quiz.correctIndex].classList.add("correct");
-      if (!isRight) clickedBtn.classList.add("wrong");
+      const correctIndexes = Array.isArray(quiz.correctIndex)
+  ? quiz.correctIndex
+  : [quiz.correctIndex];
+
+const isRight = correctIndexes.includes(selectedIndex);
+
+// Highlight all correct answers
+correctIndexes.forEach(index => {
+  buttons[index].classList.add("correct");
+});
+
+if (!isRight) clickedBtn.classList.add("wrong");
 
       resultDiv.style.display = "block";
       resultDiv.className = isRight ? "res-pass" : "res-fail";
@@ -148,19 +167,20 @@
       }
     }
 
-    // ==================================
-// SHARED SERVER-SIDE VISITOR COUNTER
+   
+// ==================================
+// SEPARATE SERVER-SIDE VISITOR COUNTER
 // ==================================
 
 async function updateVisitorCounter() {
 
-  // Your website's unique counter namespace
+  // Website namespace
   const namespace = "atomministries.github.io";
 
-  // Overall website visitor counter
-  const overallKey = "overall-visits";
+  // Unique overall counter for each quiz
+  const overallKey = quiz.quizId + "-overall-visits";
 
-  // Separate counter for each daily quiz
+  // Unique daily counter for each quiz
   const dailyKey = "quiz-visits-" + quiz.quizId;
 
   try {
@@ -182,13 +202,13 @@ async function updateVisitorCounter() {
       throw new Error("Counter service unavailable");
     }
 
-    // Read the updated counts
+    // Read updated counts
     const [overallData, dailyData] = await Promise.all([
       overallResponse.json(),
       dailyResponse.json()
     ]);
 
-    // Display the numbers
+    // Display visitor counts
     document.getElementById("totalCount").textContent =
       overallData.value.toLocaleString();
 
