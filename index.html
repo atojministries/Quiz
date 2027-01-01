@@ -84,14 +84,14 @@
     // --- EDIT ONLY THIS SECTION FOR EACH NEW QUESTION ---
     const quiz = {
       quizId: "Jan1", // Change to "Jan2", "Jan3", etc. for each new date!
-      question: "Which book is the Book of Revelation in the Holy Bible? பரிசுத்த வேதாகமத்தில் வெளிப்படுத்தின விசேஷம் எத்தனையாவது புத்தகம்?",
+      question: "Which book is the Book of Revelation in the Holy Bible? <br>பரிசுத்த வேதாகமத்தில் வெளிப்படுத்தின விசேஷம் எத்தனையாவது புத்தகம்?",
       options: ["66", "39", "27", "99"],
       correctIndex: 0, // 0 = 1st option, 1 = 2nd option, 2 = 3rd, 3 = 4th
       explanation: "Revelation is the last 66th book of our Bible.<br>வெளிப்படுத்தின விசேஷம் என்பது பரிசுத்த வேதாகமத்தின் 66-வது மற்றும் கடைசிப் புத்தகமாகும்."};
     // ---------------------------------------------------
 
     const namespace = "wa-status-quiz-tracker"; // Change this to any unique word for yourself
-    document.getElementById("q-text").textContent = quiz.question;
+    document.getElementById("q-text").innerHTML = quiz.question;
     const box = document.getElementById("options-box");
     const resultDiv = document.getElementById("result");
     const resMsg = document.getElementById("res-msg");
